@@ -12,19 +12,19 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 - **Hybrid RRF retrieval:** fuses 384-d `pgvector` cosine distance (`BAAI/bge-small-en-v1.5`) with PostgreSQL `tsvector`/GIN full-text search — **100% Hit@3/Hit@5**, **0.950 MRR@5** (vs `0.942` semantic-only) on a 28-question benchmark.
 - **3-layer abstention & citation integrity:** pre-generation relevance gate (`0.0 ms` generation on out-of-scope queries), strict JSON schema, and chunk-ID verification — **8/8 refusals**, **100% citation presence** among answered queries.
-- **Verified live:** `687.14 ms` Groq generation (`openai/gpt-oss-120b`) on Render + Vercel, **66 passing pytest tests**, **11/11 smoke tests**, Playwright E2E (**0 console errors**).
+- **Verified live:** `708.83 ms` Groq generation (`openai/gpt-oss-120b`) on Render + Vercel + Neon PostgreSQL (`pgvector`), **67 passing pytest tests**, **11/11 smoke tests**, Playwright E2E (**0 console errors**).
 
 #### 2. [OpsPilot — Autonomous Incident & PR Triage Agent (LangGraph)](https://github.com/harsh-analytic/opspilot-ai)
 **LangGraph · FastAPI · PostgreSQL (`SKIP LOCKED` + Checkpointer) · SSE · React/TypeScript · Docker · GitHub Actions CI**  
-**[Source](https://github.com/harsh-analytic/opspilot-ai)** · **[Demo Video](https://github.com/harsh-analytic/opspilot-ai/blob/main/docs/demo/opspilot-demo.webm)**
+**[Live App](https://opspilot-ai-nu.vercel.app)** · **[API Docs](https://opspilot-api-v1ba.onrender.com/docs)** · **[Source](https://github.com/harsh-analytic/opspilot-ai)** · **[Demo Video](https://github.com/harsh-analytic/opspilot-ai/blob/main/docs/demo/opspilot-demo.webm)**
 
-- **Stateful multi-step LangGraph workflow:** 7-node `StateGraph` (`ingest → classify → gather_context → propose_plan → approval_gate → execute_action → postmortem`) with conditional routing and durable **`AsyncPostgresSaver`** checkpointing.
+- **Stateful multi-step LangGraph workflow:** 7-node `StateGraph` (`ingest → classify → gather_context → propose_plan → approval_gate → execute_action → postmortem`) with conditional routing and durable **`AsyncPostgresSaver`** checkpointing on Neon PostgreSQL.
 - **True Human-in-the-Loop (HITL):** pauses risky write actions with LangGraph `interrupt()` and resumes the exact persisted thread via `Command(resume=...)` after Approve/Reject (auto-approves `sev3` read-only alerts).
-- **Production reliability & observability:** HMAC-SHA256 webhooks with idempotency keys, PostgreSQL **`FOR UPDATE SKIP LOCKED`** async queue with backoff retries/dead-letter, live **SSE** streaming, per-node token/cost/latency tracing, **7/7 pytest tests**, and **green GitHub Actions CI**.
+- **Verified live & reliable:** HMAC-SHA256 webhooks with idempotency, **`FOR UPDATE SKIP LOCKED`** async queue with backoff/dead-letter retry, live **SSE** streaming (`3.02 s` to HITL pause, `1.90 s` resume to post-mortem on Groq `openai/gpt-oss-120b`), per-node token/cost tracing, **8/8 pytest tests**, green **GitHub Actions CI**, and Playwright E2E (**0 console errors**).
 
 | NEXUS (Grounded RAG) | OpsPilot (LangGraph Agent + HITL) |
 | --- | --- |
-| [![NEXUS grounded answer](https://raw.githubusercontent.com/harsh-analytic/nexus-ai/main/docs/demo/ask-citation.png)](https://nexus-ai-sage-nu.vercel.app) | [![OpsPilot HITL Approval Gate](https://raw.githubusercontent.com/harsh-analytic/opspilot-ai/main/docs/demo/hitl-approval.png)](https://github.com/harsh-analytic/opspilot-ai) |
+| [![NEXUS grounded answer](https://raw.githubusercontent.com/harsh-analytic/nexus-ai/main/docs/demo/ask-citation.png)](https://nexus-ai-sage-nu.vercel.app) | [![OpsPilot HITL Approval Gate](https://raw.githubusercontent.com/harsh-analytic/opspilot-ai/main/docs/demo/hitl-approval.png)](https://opspilot-ai-nu.vercel.app) |
 
 ---
 
@@ -34,7 +34,7 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 - **Backend & Async:** FastAPI, REST APIs, SQLAlchemy (async), Alembic, Pydantic, PostgreSQL, `pgvector`, `SKIP LOCKED` queues, SSE, Webhooks (HMAC-SHA256), JWT
 - **AI / Agents:** **LangGraph** (StateGraph, HITL `interrupt`, Postgres checkpointing), RAG, hybrid search (RRF), FastEmbed, Groq / Ollama / Gemini APIs, LLM evaluation
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
-- **Testing & DevOps:** pytest, Playwright E2E, GitHub Actions CI, Docker, Docker Compose, nginx, Render, Vercel, Linux (WSL)
+- **Testing & DevOps:** pytest, Playwright E2E, GitHub Actions CI, Docker, Docker Compose, nginx, Neon, Render, Vercel, Linux (WSL)
 
 ---
 
@@ -58,4 +58,4 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 - **LinkedIn:** [linkedin.com/in/harsh-analytic](https://www.linkedin.com/in/harsh-analytic/)
 - **Email:** [harsh.solver@gmail.com](mailto:harsh.solver@gmail.com)
-- **Live Demo (NEXUS):** [nexus-ai-sage-nu.vercel.app](https://nexus-ai-sage-nu.vercel.app)
+- **Live Demos:** [NEXUS](https://nexus-ai-sage-nu.vercel.app) · [OpsPilot](https://opspilot-ai-nu.vercel.app)
