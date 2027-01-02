@@ -8,7 +8,7 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 #### 1. [NEXUS — Grounded Document Q&A Platform (RAG)](https://github.com/harsh-analytic/nexus-ai)
 **FastAPI · PostgreSQL/pgvector · React 19 · TypeScript · Docker · Groq/Ollama**  
-**[Live App](https://nexus-ai-sage-nu.vercel.app)** · **[API Docs](https://nexus-api-1f8v.onrender.com/docs)** · **[Source](https://github.com/harsh-analytic/nexus-ai)** · **[Demo Video](https://github.com/harsh-analytic/nexus-ai/blob/main/docs/demo/nexus-demo.webm)**
+**[Live App](https://nexus-ai-sage-nu.vercel.app)** · **[API Docs](https://nexus-api-1f8v.onrender.com/docs)** · **[Source](https://github.com/harsh-solver/nexus-ai)** · **[Demo Video](https://github.com/harsh-solver/nexus-ai/blob/main/docs/demo/nexus-demo.webm)**
 
 - **Hybrid RRF retrieval:** fuses 384-d `pgvector` cosine distance (`BAAI/bge-small-en-v1.5`) with PostgreSQL `tsvector`/GIN full-text search — **100% Hit@3/Hit@5**, **0.950 MRR@5** (vs `0.942` semantic-only) on a 28-question benchmark.
 - **3-layer abstention & citation integrity:** pre-generation relevance gate (`0.0 ms` generation on out-of-scope queries), strict JSON schema, and chunk-ID verification — **8/8 refusals**, **100% citation presence** among answered queries.
@@ -16,7 +16,7 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 #### 2. [OpsPilot — Autonomous Incident & PR Triage Agent (LangGraph)](https://github.com/harsh-analytic/opspilot-ai)
 **LangGraph · FastAPI · PostgreSQL (`SKIP LOCKED` + Checkpointer) · SSE · React/TypeScript · Docker · GitHub Actions CI**  
-**[Live App](https://opspilot-ai-nu.vercel.app)** · **[API Docs](https://opspilot-api-v1ba.onrender.com/docs)** · **[Source](https://github.com/harsh-analytic/opspilot-ai)** · **[Demo Video](https://github.com/harsh-analytic/opspilot-ai/blob/main/docs/demo/opspilot-demo.webm)**
+**[Live App](https://opspilot-ai-nu.vercel.app)** · **[API Docs](https://opspilot-api-v1ba.onrender.com/docs)** · **[Source](https://github.com/harsh-solver/opspilot-ai)** · **[Demo Video](https://github.com/harsh-solver/opspilot-ai/blob/main/docs/demo/opspilot-demo.webm)**
 
 - **Stateful multi-step LangGraph workflow:** 7-node `StateGraph` (`ingest → classify → gather_context → propose_plan → approval_gate → execute_action → postmortem`) with conditional routing and durable **`AsyncPostgresSaver`** checkpointing on Neon PostgreSQL.
 - **True Human-in-the-Loop (HITL):** pauses risky write actions with LangGraph `interrupt()` and resumes the exact persisted thread via `Command(resume=...)` after Approve/Reject (auto-approves `sev3` read-only alerts).
@@ -24,7 +24,7 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 | NEXUS (Grounded RAG) | OpsPilot (LangGraph Agent + HITL) |
 | --- | --- |
-| [![NEXUS grounded answer](https://raw.githubusercontent.com/harsh-analytic/nexus-ai/main/docs/demo/ask-citation.png)](https://nexus-ai-sage-nu.vercel.app) | [![OpsPilot HITL Approval Gate](https://raw.githubusercontent.com/harsh-analytic/opspilot-ai/main/docs/demo/hitl-approval.png)](https://opspilot-ai-nu.vercel.app) |
+| [![NEXUS grounded answer](https://raw.githubusercontent.com/harsh-solver/nexus-ai/main/docs/demo/ask-citation.png)](https://nexus-ai-sage-nu.vercel.app) | [![OpsPilot HITL Approval Gate](https://raw.githubusercontent.com/harsh-solver/opspilot-ai/main/docs/demo/hitl-approval.png)](https://opspilot-ai-nu.vercel.app) |
 
 ---
 
@@ -42,9 +42,9 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 | Repository | What It Demonstrates |
 | --- | --- |
-| [olist-ecommerce-business-analytics](https://github.com/harsh-analytic/olist-ecommerce-business-analytics) | PostgreSQL joins, CTEs, and window functions across 9 datasets (99,440 orders, 93,395 customers) + Power BI DAX |
-| [Retail-Executive-Performance-Dashboard](https://github.com/harsh-analytic/Retail-Executive-Performance-Dashboard) | Interactive Power BI executive dashboard (DAX, Power Query) covering sales, profitability, and regional KPIs |
-| [Airline-Passenger-Demand-Analysis](https://github.com/harsh-analytic/Airline-Passenger-Demand-Analysis) | Aviation demand and traffic trend analytics built in Power BI (439M passengers, 77 airlines) |
+| [olist-ecommerce-business-analytics](https://github.com/harsh-solver/olist-ecommerce-business-analytics) | PostgreSQL joins, CTEs, and window functions across 9 datasets (99,440 orders, 93,395 customers) + Power BI DAX |
+| [Retail-Executive-Performance-Dashboard](https://github.com/harsh-solver/Retail-Executive-Performance-Dashboard) | Interactive Power BI executive dashboard (DAX, Power Query) covering sales, profitability, and regional KPIs |
+| [Airline-Passenger-Demand-Analysis](https://github.com/harsh-solver/Airline-Passenger-Demand-Analysis) | Aviation demand and traffic trend analytics built in Power BI (439M passengers, 77 airlines) |
 
 ---
 
@@ -56,6 +56,6 @@ Electrical Engineering graduate from **Delhi Technological University (DTU, '26)
 
 ### Connect
 
-- **LinkedIn:** [linkedin.com/in/harsh-analytic](https://www.linkedin.com/in/harsh-analytic/)
+- **LinkedIn:** [linkedin.com/in/harsh-solver](https://www.linkedin.com/in/harsh-solver/)
 - **Email:** [harsh.solver@gmail.com](mailto:harsh.solver@gmail.com)
 - **Live Demos:** [NEXUS](https://nexus-ai-sage-nu.vercel.app) · [OpsPilot](https://opspilot-ai-nu.vercel.app)
